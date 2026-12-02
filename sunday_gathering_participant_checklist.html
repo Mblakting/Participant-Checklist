@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F0EA">
+  <title>Participant Checklist — Sunday Gathering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F2F0EA;
+      --ink: #141414;
+      --red: #D93829;
+      --muted: #77736B;
+      --line: 1px solid var(--ink);
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    .page { width: min(1180px, 100% - 40px); margin: 0 auto; }
+    .topline {
+      display: flex; justify-content: space-between; gap: 16px; padding: 14px 0;
+      border-bottom: var(--line); font: 600 10px var(--mono); letter-spacing: .1em;
+    }
+    .topline .status { color: var(--red); }
+    header { border-bottom: 2px solid var(--ink); }
+    .masthead {
+      display: grid; grid-template-columns: 1.4fr .6fr; gap: 30px;
+      padding: 34px 0 30px; align-items: end;
+    }
+    .eyebrow, .meta-label, .section-kicker, .micro, .item-state, .footer-meta {
+      font: 600 10px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+    }
+    .eyebrow { color: var(--red); margin: 0 0 13px; }
+    h1 { font-size: clamp(42px, 8vw, 92px); line-height: .88; letter-spacing: -.075em; margin: 0; font-weight: 700; }
+    h1 span { display: block; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+    .event-subtitle { margin: 20px 0 0; font: 500 14px var(--mono); }
+    .stamp-wrap { display: flex; justify-content: flex-end; align-items: flex-end; height: 100%; }
+    .stamp {
+      color: var(--red); border: 3px solid var(--red); padding: 12px 14px 10px;
+      font: 700 13px/1.2 var(--mono); letter-spacing: .08em; text-align: center;
+      transform: rotate(-5deg); max-width: 180px;
+    }
+    .stamp small { display: block; font-size: 8px; margin-top: 5px; }
+    .metadata {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: var(--line);
+    }
+    .meta-cell { padding: 13px 15px 15px 0; border-right: var(--line); min-width: 0; }
+    .meta-cell:not(:first-child) { padding-left: 15px; }
+    .meta-cell:last-child { border-right: 0; }
+    .meta-label { color: var(--muted); display: block; margin-bottom: 7px; }
+    .meta-value { font: 500 12px/1.45 var(--mono); overflow-wrap: anywhere; }
+    main { padding: 28px 0 54px; }
+    .brief-grid { display: grid; grid-template-columns: 1fr 290px; gap: 28px; align-items: start; }
+    .section-kicker { margin: 0 0 8px; color: var(--red); }
+    .section-heading { font-size: clamp(25px, 4vw, 40px); letter-spacing: -.055em; line-height: 1; margin: 0 0 10px; }
+    .intro { margin: 0; color: #4D4A44; font-size: 13px; line-height: 1.65; max-width: 650px; }
+    .progress-panel { border: 1.5px solid var(--ink); padding: 16px; position: relative; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .progress-number { font: 700 34px/1 var(--mono); letter-spacing: -.08em; }
+    .progress-caption { font: 600 9px var(--mono); letter-spacing: .08em; text-align: right; }
+    .progress-track { height: 12px; border: 1px solid var(--ink); margin: 14px 0 9px; padding: 2px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--red); transition: width .22s steps(8, end); }
+    .progress-bottom { display: flex; justify-content: space-between; font: 10px var(--mono); color: var(--muted); }
+    .checklist { margin-top: 32px; border-top: 2px solid var(--ink); }
+    .category { display: grid; grid-template-columns: 190px 1fr; border-bottom: var(--line); }
+    .category-head { padding: 19px 18px 18px 0; border-right: var(--line); }
+    .category-no { color: var(--red); font: 700 11px var(--mono); display: block; margin-bottom: 9px; }
+    .category-title { font-size: 17px; line-height: 1.08; letter-spacing: -.04em; font-weight: 700; margin: 0; text-transform: uppercase; }
+    .category-note { font: 9px/1.5 var(--mono); color: var(--muted); margin: 10px 0 0; }
+    .items { padding: 5px 0 5px 20px; }
+    .check-item {
+      display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center;
+      min-height: 49px; border-bottom: 1px dashed #B9B5AC; cursor: pointer;
+      transition: background .12s ease, padding .12s ease;
+    }
+    .check-item:last-child { border-bottom: 0; }
+    .check-item:hover { background: rgba(20,20,20,.035); padding-left: 5px; }
+    .check-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .boxmark { width: 17px; height: 17px; border: 1.5px solid var(--ink); display: grid; place-items: center; }
+    .boxmark::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--paper); border-bottom: 2px solid var(--paper); transform: rotate(-45deg) scale(0); transition: transform .1s ease; margin-top: -2px; }
+    .check-item input:checked + .boxmark { background: var(--red); border-color: var(--red); }
+    .check-item input:checked + .boxmark::after { transform: rotate(-45deg) scale(1); }
+    .check-item input:focus-visible + .boxmark { outline: 2px solid var(--red); outline-offset: 3px; }
+    .item-name { font-size: 14px; font-weight: 500; transition: color .15s; }
+    .check-item.done .item-name { text-decoration: line-through; text-decoration-thickness: 1.5px; color: #89857D; }
+    .item-state { font-size: 9px; color: var(--red); white-space: nowrap; }
+    .check-item.done .item-state { color: #4E6B50; }
+    .custom-tag { color: var(--muted); font: 9px var(--mono); margin-left: 6px; }
+    .tools {
+      margin-top: 30px; display: grid; grid-template-columns: 1fr auto; gap: 20px;
+      border: 1.5px solid var(--ink); padding: 18px;
+    }
+    .tools h3 { font-size: 17px; margin: 0 0 5px; letter-spacing: -.04em; }
+    .tools p { font: 10px/1.5 var(--mono); color: var(--muted); margin: 0; }
+    .add-form { display: flex; margin-top: 14px; max-width: 620px; }
+    .add-form input {
+      min-width: 0; flex: 1; border: 1px solid var(--ink); border-right: 0;
+      background: transparent; padding: 12px; font: 12px var(--mono); border-radius: 0;
+      outline: none;
+    }
+    .add-form input:focus { box-shadow: inset 0 -3px 0 var(--red); }
+    .add-form button, .action-btn {
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+      padding: 11px 15px; font: 600 10px var(--mono); letter-spacing: .06em;
+      cursor: pointer; border-radius: 0; transition: transform .1s, background .1s, color .1s;
+    }
+    button:active { transform: translate(2px, 2px); }
+    .add-form button:hover, .action-btn:hover { background: var(--red); border-color: var(--red); }
+    .actions { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .action-btn.secondary { background: transparent; color: var(--ink); }
+    .action-btn.secondary:hover { color: white; background: var(--red); }
+    .notice { min-height: 16px; margin-top: 8px !important; color: var(--red) !important; }
+    footer { background: var(--ink); color: var(--paper); padding: 24px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: end; }
+    .footer-title { font: 600 11px var(--mono); letter-spacing: .1em; margin: 0 0 9px; }
+    .tagline { font-size: clamp(17px, 3vw, 27px); font-weight: 700; letter-spacing: -.04em; margin: 0; }
+    .footer-meta { text-align: right; color: #C2BEB5; font-size: 9px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+      background: var(--red); color: white; padding: 12px 16px; font: 600 10px var(--mono);
+      opacity: 0; pointer-events: none; transition: .2s; z-index: 5; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 28px, 560px); }
+      .topline { font-size: 8px; }
+      .masthead { grid-template-columns: 1fr auto; gap: 10px; padding: 28px 0 23px; }
+      h1 { font-size: clamp(43px, 13vw, 70px); }
+      .stamp { font-size: 10px; padding: 9px; border-width: 2px; max-width: 115px; }
+      .stamp small { font-size: 7px; }
+      .metadata { grid-template-columns: 1fr 1fr; }
+      .meta-cell { padding: 11px 8px 12px 0; border-bottom: var(--line); }
+      .meta-cell:nth-child(2) { border-right: 0; padding-left: 10px; }
+      .meta-cell:nth-child(3) { border-bottom: 0; }
+      .meta-cell:nth-child(4) { border-right: 0; border-bottom: 0; padding-left: 10px; }
+      .meta-value { font-size: 10px; }
+      main { padding-top: 23px; }
+      .brief-grid { grid-template-columns: 1fr; gap: 18px; }
+      .progress-panel { padding: 13px; }
+      .category { grid-template-columns: 1fr; }
+      .category-head { border-right: 0; padding: 15px 0 8px; }
+      .category-title { font-size: 16px; }
+      .category-note { margin-top: 5px; }
+      .items { padding: 0 0 8px; }
+      .check-item { min-height: 48px; gap: 9px; }
+      .item-name { font-size: 13px; }
+      .item-state { font-size: 8px; }
+      .tools { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .action-btn { padding: 12px 7px; font-size: 9px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .footer-meta { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topline">
+      <span>FIELD DOCUMENT / PARTICIPANT SERIES</span>
+      <span class="status">● BRIEFING WAJIB PESERTA</span>
+    </div>
+
+    <header>
+      <div class="masthead">
+        <div>
+          <p class="eyebrow">December Edition // Mission File 01</p>
+          <h1><span>SUNDAY</span><span class="outline">GATHERING</span></h1>
+          <p class="event-subtitle">PARTICIPANT CHECKLIST — DAFTAR BARANG BAWAAN</p>
+        </div>
+        <div class="stamp-wrap">
+          <div class="stamp">CASE FILE<br>SG / 2026<small>CREATIVITY INQUIRY UNIT</small></div>
+        </div>
+      </div>
+      <div class="metadata">
+        <div class="meta-cell"><span class="meta-label">DOC-NO</span><div class="meta-value">SG-DEC-2026</div></div>
+        <div class="meta-cell"><span class="meta-label">DATE / TIME</span><div class="meta-value">MINGGU, 13 DESEMBER 2026<br>08.00 WIB</div></div>
+        <div class="meta-cell"><span class="meta-label">LOCATION</span><div class="meta-value">AUDITORIUM SMKN 1<br>ROTA BAYAT</div></div>
+        <div class="meta-cell"><span class="meta-label">THEME / ORGANIZER</span><div class="meta-value">BERPIKIR KREATIF & PROBLEM SOLVING<br>DECEMBER SG COMMITTEE</div></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="brief-grid">
+        <div>
+          <p class="section-kicker">01 / PRE-MISSION PREPARATION</p>
+          <h2 class="section-heading">Periksa. Centang. Siap berangkat.</h2>
+          <p class="intro">Pastikan seluruh perlengkapan sudah disiapkan sebelum hari pelaksanaan. Centang setiap barang yang sudah masuk tasmu — progres akan tersimpan otomatis di perangkat ini.</p>
+        </div>
+        <section class="progress-panel" aria-label="Progress kesiapan peserta">
+          <div class="progress-top">
+            <span class="progress-number" id="progressNumber">0%</span>
+            <span class="progress-caption">READINESS<br>STATUS</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Persentase kesiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-bottom"><span id="readyCount">0 / 12 ITEMS READY</span><span id="progressLabel">PENDING</span></div>
+        </section>
+      </div>
+
+      <section class="checklist" id="checklist" aria-label="Daftar barang bawaan">
+        <div class="category" data-category="required">
+          <div class="category-head">
+            <span class="category-no">01 / ESSENTIALS</span>
+            <h3 class="category-title">Perlengkapan Wajib</h3>
+            <p class="category-note">IDENTITAS & KEPERLUAN UTAMA</p>
+          </div>
+          <div class="items">
+            <label class="check-item"><input type="checkbox" data-id="identity"><span class="boxmark"></span><span class="item-name">Kartu pelajar / identitas diri</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="bottle"><span class="boxmark"></span><span class="item-name">Botol minum / tumbler pribadi</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="uniform"><span class="boxmark"></span><span class="item-name">Pakaian / seragam sesuai ketentuan</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="invite"><span class="boxmark"></span><span class="item-name">Undangan / tiket peserta (jika ada)</span><span class="item-state">[PENDING]</span></label>
+          </div>
+        </div>
+        <div class="category" data-category="creative">
+          <div class="category-head">
+            <span class="category-no">02 / CREATIVE TOOLS</span>
+            <h3 class="category-title">Alat Tulis & Kreativitas</h3>
+            <p class="category-note">TOOLS FOR THINKING & SOLVING</p>
+          </div>
+          <div class="items">
+            <label class="check-item"><input type="checkbox" data-id="stationery"><span class="boxmark"></span><span class="item-name">Alat tulis (pulpen & pensil)</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="notebook"><span class="boxmark"></span><span class="item-name">Buku catatan / sketchbook</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="sticky"><span class="boxmark"></span><span class="item-name">Sticky notes / kertas catatan kecil</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="markers"><span class="boxmark"></span><span class="item-name">Spidol atau pensil warna</span><span class="item-state">[PENDING]</span></label>
+          </div>
+        </div>
+        <div class="category" data-category="personal">
+          <div class="category-head">
+            <span class="category-no">03 / PERSONAL KIT</span>
+            <h3 class="category-title">Kebutuhan Pribadi</h3>
+            <p class="category-note">PERSONAL COMFORT & CARE</p>
+          </div>
+          <div class="items">
+            <label class="check-item"><input type="checkbox" data-id="medicine"><span class="boxmark"></span><span class="item-name">Obat-obatan pribadi (bila diperlukan)</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="tissue"><span class="boxmark"></span><span class="item-name">Tisu / sapu tangan</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="sanitizer"><span class="boxmark"></span><span class="item-name">Hand sanitizer</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="personal"><span class="boxmark"></span><span class="item-name">Perlengkapan pribadi seperlunya</span><span class="item-state">[PENDING]</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="tools">
+        <div>
+          <h3>Tambahkan barang versimu.</h3>
+          <p>PERSONAL INVENTORY / CUSTOM ITEM ENTRY</p>
+          <form class="add-form" id="addForm">
+            <input id="newItem" type="text" maxlength="80" placeholder="Contoh: charger, jas hujan..." aria-label="Nama barang tambahan" required>
+            <button type="submit">+ TAMBAH</button>
+          </form>
+          <p class="notice" id="notice" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button class="action-btn" id="copyBtn" type="button">SALIN DAFTAR ↗</button>
+          <button class="action-btn secondary" id="resetBtn" type="button">RESET CHECKLIST</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="page footer-inner">
+      <div>
+        <p class="footer-title">ORGANIZED BY DECEMBER SG COMMITTEE</p>
+        <p class="tagline">SOLVE THE MYSTERY,<br>UNLOCK YOUR CREATIVITY.</p>
+      </div>
+      <div class="footer-meta">SUNDAY GATHERING<br>DECEMBER EDITION / 2026<br>END OF FILE — BE PREPARED.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "sg-dec-2026-participant-checklist-v1";
+      const checklist = document.getElementById("checklist");
+      const progressNumber = document.getElementById("progressNumber");
+      const progressFill = document.getElementById("progressFill");
+      const progressTrack = document.getElementById("progressTrack");
+      const readyCount = document.getElementById("readyCount");
+      const progressLabel = document.getElementById("progressLabel");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      const defaultItems = () => [...checklist.querySelectorAll(".check-item")].map(row => ({
+        id: row.querySelector("input").dataset.id,
+        name: row.querySelector(".item-name").textContent.trim(),
+        checked: row.querySelector("input").checked,
+        custom: false
+      }));
+
+      function allRows() { return [...checklist.querySelectorAll(".check-item")]; }
+
+      function save() {
+        const items = allRows().map(row => ({
+          id: row.querySelector("input").dataset.id,
+          name: row.querySelector(".item-name").childNodes[0].textContent.trim(),
+          checked: row.querySelector("input").checked,
+          custom: row.dataset.custom === "true"
+        }));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+        catch (err) { showToast("Penyimpanan browser tidak tersedia."); }
+      }
+
+      function update() {
+        const rows = allRows();
+        const total = rows.length;
+        const ready = rows.filter(row => row.querySelector("input").checked).length;
+        const percent = total ? Math.round(ready / total * 100) : 0;
+        progressNumber.textContent = percent + "%";
+        progressFill.style.width = percent + "%";
+        progressTrack.setAttribute("aria-valuenow", String(percent));
+        readyCount.textContent = `${ready} / ${total} ITEMS READY`;
+        progressLabel.textContent = percent === 100 ? "ALL CLEAR" : ready ? "IN PROGRESS" : "PENDING";
+        rows.forEach(row => {
+          const checked = row.querySelector("input").checked;
+          row.classList.toggle("done", checked);
+          row.querySelector(".item-state").textContent = checked ? "[READY]" : "[PENDING]";
+        });
+        save();
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+      }
+
+      function createRow(item) {
+        const label = document.createElement("label");
+        label.className = "check-item";
+        if (item.custom) label.dataset.custom = "true";
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.dataset.id = item.id;
+        input.checked = Boolean(item.checked);
+        const mark = document.createElement("span");
+        mark.className = "boxmark";
+        const name = document.createElement("span");
+        name.className = "item-name";
+        name.textContent = item.name;
+        if (item.custom) {
+          const tag = document.createElement("span");
+          tag.className = "custom-tag";
+          tag.textContent = "CUSTOM";
+          name.appendChild(tag);
+        }
+        const state = document.createElement("span");
+        state.className = "item-state";
+        state.textContent = item.checked ? "[READY]" : "[PENDING]";
+        label.append(input, mark, name, state);
+        return label;
+      }
+
+      function restore() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!Array.isArray(saved)) return;
+          const standard = new Map(saved.filter(x => !x.custom).map(x => [x.id, x]));
+          allRows().forEach(row => {
+            const input = row.querySelector("input");
+            if (standard.has(input.dataset.id)) input.checked = Boolean(standard.get(input.dataset.id).checked);
+          });
+          saved.filter(x => x.custom).forEach(item => {
+            const customRows = [...checklist.querySelectorAll('[data-category="personal"] .items')];
+            customRows[0].appendChild(createRow(item));
+          });
+        } catch (err) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+
+      checklist.addEventListener("change", event => {
+        if (event.target.matches('input[type="checkbox"]')) update();
+      });
+
+      document.getElementById("addForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = document.getElementById("newItem");
+        const name = input.value.trim();
+        if (!name) return;
+        const exists = allRows().some(row => row.querySelector(".item-name").textContent.trim().toLowerCase() === name.toLowerCase());
+        if (exists) { showToast("Barang tersebut sudah ada di daftar."); return; }
+        const id = "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        const target = checklist.querySelector('[data-category="personal"] .items');
+        target.appendChild(createRow({ id, name, checked: false, custom: true }));
+        input.value = "";
+        update();
+        showToast("Barang berhasil ditambahkan.");
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!window.confirm("Reset semua centang dan hapus barang tambahan?")) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        allRows().forEach(row => {
+          if (row.dataset.custom === "true") row.remove();
+          else row.querySelector("input").checked = false;
+        });
+        update();
+        showToast("Checklist kembali ke kondisi awal.");
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const groups = [...checklist.querySelectorAll(".category")];
+        let output = "SUNDAY GATHERING (December Edition)\nDAFTAR BARANG BAWAAN PESERTA\nMinggu, 13 Desember 2026 • 08.00 WIB\nAuditorium SMKN 1 Rota Bayat\n\n";
+        groups.forEach(group => {
+          output += group.querySelector(".category-title").textContent.toUpperCase() + "\n";
+          group.querySelectorAll(".check-item").forEach(row => {
+            const checked = row.querySelector("input").checked;
+            output += `${checked ? "[x]" : "[ ]"} ${row.querySelector(".item-name").textContent.trim()}\n`;
+          });
+          output += "\n";
+        });
+        output += "ORGANIZED BY DECEMBER SG COMMITTEE\nSOLVE THE MYSTERY, UNLOCK YOUR CREATIVITY";
+        try {
+          await navigator.clipboard.writeText(output);
+          showToast("Daftar berhasil disalin. Siap dikirim ke WhatsApp!");
+        } catch (err) {
+          const area = document.createElement("textarea");
+          area.value = output;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand("copy");
+          area.remove();
+          showToast(ok ? "Daftar berhasil disalin." : "Clipboard tidak tersedia di browser ini.");
+        }
+      });
+
+      restore();
+      update();
+    })();
+  </script>
+</body>
+</html>
