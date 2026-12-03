@@ -132,6 +132,37 @@
       opacity: 0; pointer-events: none; transition: .2s; z-index: 5; text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .group-section { margin-top: 42px; border-top: 2px solid var(--ink); }
+    .group-intro { display:flex; justify-content:space-between; gap:16px; align-items:end; padding:20px 0 16px; }
+    .group-search { width:min(340px,100%); border:1px solid var(--ink); background:transparent; padding:11px 12px; font:11px var(--mono); outline:none; border-radius:0; }
+    .group-search:focus { box-shadow:inset 0 -3px 0 var(--red); }
+    .group-grid { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--ink); border-left:1px solid var(--ink); }
+    .group-card { border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); min-width:0; }
+    .group-card summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:42px 1fr auto; gap:12px; align-items:center; padding:15px; }
+    .group-card summary::-webkit-details-marker { display:none; }
+    .group-no { font:700 20px var(--mono); color:var(--red); }
+    .group-name { font-size:15px; font-weight:700; letter-spacing:-.04em; }
+    .group-sub { display:block; color:var(--muted); font:9px/1.5 var(--mono); margin-top:4px; }
+    .group-toggle { font:11px var(--mono); color:var(--red); }
+    .group-members { border-top:1px dashed #B9B5AC; padding:5px 15px 10px; }
+    .member-row { display:grid; grid-template-columns:25px 1fr auto; gap:8px; padding:9px 0; border-bottom:1px dashed #D5D1C8; align-items:start; }
+    .member-row:last-child { border-bottom:0; }
+    .member-index { font:9px var(--mono); color:var(--muted); padding-top:2px; }
+    .member-name { font-size:12px; font-weight:600; line-height:1.35; }
+    .member-school { display:block; font:9px/1.5 var(--mono); color:var(--muted); margin-top:3px; }
+    .member-gender { font:9px var(--mono); border:1px solid var(--ink); padding:2px 5px; }
+    .group-empty { display:none; padding:18px; border:1px solid var(--ink); border-top:0; font:11px var(--mono); color:var(--muted); }
+    .tools.simple-tools { grid-template-columns:1fr auto; align-items:center; }
+    @media (max-width:720px) {
+      .group-intro { align-items:stretch; flex-direction:column; }
+      .group-search { width:100%; }
+      .group-grid { grid-template-columns:1fr; }
+      .group-card summary { padding:13px 11px; }
+      .group-members { padding-left:11px; padding-right:11px; }
+      .tools.simple-tools { grid-template-columns:1fr; }
+    }
+
     @media (max-width: 720px) {
       .page { width: min(100% - 28px, 560px); }
       .topline { font-size: 8px; }
@@ -179,7 +210,7 @@
         <div>
           <p class="eyebrow">December Edition // Mission File 01</p>
           <h1><span>SUNDAY</span><span class="outline">GATHERING</span></h1>
-          <p class="event-subtitle">PARTICIPANT CHECKLIST — DAFTAR BARANG BAWAAN</p>
+          <p class="event-subtitle">PARTICIPANT CHECKLIST — CHECKLIST & PEMBAGIAN KELOMPOK</p>
         </div>
         <div class="stamp-wrap">
           <div class="stamp">CASE FILE<br>SG / 2026<small>CREATIVITY INQUIRY UNIT</small></div>
@@ -208,61 +239,43 @@
           <div class="progress-track" role="progressbar" aria-label="Persentase kesiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
             <div class="progress-fill" id="progressFill"></div>
           </div>
-          <div class="progress-bottom"><span id="readyCount">0 / 12 ITEMS READY</span><span id="progressLabel">PENDING</span></div>
+          <div class="progress-bottom"><span id="readyCount">0 / 3 ITEMS READY</span><span id="progressLabel">PENDING</span></div>
         </section>
       </div>
 
       <section class="checklist" id="checklist" aria-label="Daftar barang bawaan">
         <div class="category" data-category="required">
           <div class="category-head">
-            <span class="category-no">01 / ESSENTIALS</span>
-            <h3 class="category-title">Perlengkapan Wajib</h3>
-            <p class="category-note">IDENTITAS & KEPERLUAN UTAMA</p>
+            <span class="category-no">01 / MUST BRING</span>
+            <h3 class="category-title">Tiga Barang Wajib</h3>
+            <p class="category-note">KEEP IT SIMPLE / DON'T FORGET</p>
           </div>
           <div class="items">
-            <label class="check-item"><input type="checkbox" data-id="identity"><span class="boxmark"></span><span class="item-name">Kartu pelajar / identitas diri</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="bottle"><span class="boxmark"></span><span class="item-name">Botol minum / tumbler pribadi</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="uniform"><span class="boxmark"></span><span class="item-name">Pakaian / seragam sesuai ketentuan</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="invite"><span class="boxmark"></span><span class="item-name">Undangan / tiket peserta (jika ada)</span><span class="item-state">[PENDING]</span></label>
-          </div>
-        </div>
-        <div class="category" data-category="creative">
-          <div class="category-head">
-            <span class="category-no">02 / CREATIVE TOOLS</span>
-            <h3 class="category-title">Alat Tulis & Kreativitas</h3>
-            <p class="category-note">TOOLS FOR THINKING & SOLVING</p>
-          </div>
-          <div class="items">
-            <label class="check-item"><input type="checkbox" data-id="stationery"><span class="boxmark"></span><span class="item-name">Alat tulis (pulpen & pensil)</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="notebook"><span class="boxmark"></span><span class="item-name">Buku catatan / sketchbook</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="sticky"><span class="boxmark"></span><span class="item-name">Sticky notes / kertas catatan kecil</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="markers"><span class="boxmark"></span><span class="item-name">Spidol atau pensil warna</span><span class="item-state">[PENDING]</span></label>
-          </div>
-        </div>
-        <div class="category" data-category="personal">
-          <div class="category-head">
-            <span class="category-no">03 / PERSONAL KIT</span>
-            <h3 class="category-title">Kebutuhan Pribadi</h3>
-            <p class="category-note">PERSONAL COMFORT & CARE</p>
-          </div>
-          <div class="items">
-            <label class="check-item"><input type="checkbox" data-id="medicine"><span class="boxmark"></span><span class="item-name">Obat-obatan pribadi (bila diperlukan)</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="tissue"><span class="boxmark"></span><span class="item-name">Tisu / sapu tangan</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="sanitizer"><span class="boxmark"></span><span class="item-name">Hand sanitizer</span><span class="item-state">[PENDING]</span></label>
-            <label class="check-item"><input type="checkbox" data-id="personal"><span class="boxmark"></span><span class="item-name">Perlengkapan pribadi seperlunya</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="makan"><span class="boxmark"></span><span class="item-name">Makan</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="minum"><span class="boxmark"></span><span class="item-name">Minum</span><span class="item-state">[PENDING]</span></label>
+            <label class="check-item"><input type="checkbox" data-id="alat-tulis"><span class="boxmark"></span><span class="item-name">Alat tulis</span><span class="item-state">[PENDING]</span></label>
           </div>
         </div>
       </section>
 
-      <section class="tools">
+      <section class="group-section" aria-labelledby="groupHeading">
+        <div class="group-intro">
+          <div>
+            <p class="section-kicker">02 / TEAM ASSIGNMENT</p>
+            <h2 class="section-heading" id="groupHeading">Temukan kelompokmu.</h2>
+            <p class="intro">Buka masing-masing file kelompok untuk melihat anggota dan asal sekolah. Gunakan pencarian untuk menemukan namamu dengan cepat.</p>
+          </div>
+          <input class="group-search" id="groupSearch" type="search" placeholder="CARI NAMA / SEKOLAH..." aria-label="Cari nama atau sekolah">
+        </div>
+        <div class="group-grid" id="groupGrid"></div>
+        <div class="group-empty" id="groupEmpty">// DATA TIDAK DITEMUKAN. PERIKSA KEMBALI KATA KUNCI.</div>
+      </section>
+
+      <section class="tools simple-tools">
         <div>
-          <h3>Tambahkan barang versimu.</h3>
-          <p>PERSONAL INVENTORY / CUSTOM ITEM ENTRY</p>
-          <form class="add-form" id="addForm">
-            <input id="newItem" type="text" maxlength="80" placeholder="Contoh: charger, jas hujan..." aria-label="Nama barang tambahan" required>
-            <button type="submit">+ TAMBAH</button>
-          </form>
-          <p class="notice" id="notice" aria-live="polite"></p>
+          <h3>Sudah siap untuk gathering?</h3>
+          <p>CHECK YOUR ITEMS / SHARE THE CHECKLIST</p>
+          <p class="notice" id="notice" aria-live="polite">Tiga hal sederhana. Persiapan beres.</p>
         </div>
         <div class="actions">
           <button class="action-btn" id="copyBtn" type="button">SALIN DAFTAR ↗</button>
@@ -286,165 +299,28 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "sg-dec-2026-participant-checklist-v1";
-      const checklist = document.getElementById("checklist");
-      const progressNumber = document.getElementById("progressNumber");
-      const progressFill = document.getElementById("progressFill");
-      const progressTrack = document.getElementById("progressTrack");
-      const readyCount = document.getElementById("readyCount");
-      const progressLabel = document.getElementById("progressLabel");
-      const toast = document.getElementById("toast");
+      const STORAGE_KEY="sg-dec-2026-participant-checklist-simple-v2";
+      const checklist=document.getElementById("checklist"), rows=()=>[...checklist.querySelectorAll(".check-item")];
+      const progressNumber=document.getElementById("progressNumber"),progressFill=document.getElementById("progressFill"),progressTrack=document.getElementById("progressTrack"),readyCount=document.getElementById("readyCount"),progressLabel=document.getElementById("progressLabel"),toast=document.getElementById("toast");
       let toastTimer;
-
-      const defaultItems = () => [...checklist.querySelectorAll(".check-item")].map(row => ({
-        id: row.querySelector("input").dataset.id,
-        name: row.querySelector(".item-name").textContent.trim(),
-        checked: row.querySelector("input").checked,
-        custom: false
-      }));
-
-      function allRows() { return [...checklist.querySelectorAll(".check-item")]; }
-
-      function save() {
-        const items = allRows().map(row => ({
-          id: row.querySelector("input").dataset.id,
-          name: row.querySelector(".item-name").childNodes[0].textContent.trim(),
-          checked: row.querySelector("input").checked,
-          custom: row.dataset.custom === "true"
-        }));
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-        catch (err) { showToast("Penyimpanan browser tidak tersedia."); }
-      }
-
-      function update() {
-        const rows = allRows();
-        const total = rows.length;
-        const ready = rows.filter(row => row.querySelector("input").checked).length;
-        const percent = total ? Math.round(ready / total * 100) : 0;
-        progressNumber.textContent = percent + "%";
-        progressFill.style.width = percent + "%";
-        progressTrack.setAttribute("aria-valuenow", String(percent));
-        readyCount.textContent = `${ready} / ${total} ITEMS READY`;
-        progressLabel.textContent = percent === 100 ? "ALL CLEAR" : ready ? "IN PROGRESS" : "PENDING";
-        rows.forEach(row => {
-          const checked = row.querySelector("input").checked;
-          row.classList.toggle("done", checked);
-          row.querySelector(".item-state").textContent = checked ? "[READY]" : "[PENDING]";
-        });
-        save();
-      }
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
-      }
-
-      function createRow(item) {
-        const label = document.createElement("label");
-        label.className = "check-item";
-        if (item.custom) label.dataset.custom = "true";
-        const input = document.createElement("input");
-        input.type = "checkbox";
-        input.dataset.id = item.id;
-        input.checked = Boolean(item.checked);
-        const mark = document.createElement("span");
-        mark.className = "boxmark";
-        const name = document.createElement("span");
-        name.className = "item-name";
-        name.textContent = item.name;
-        if (item.custom) {
-          const tag = document.createElement("span");
-          tag.className = "custom-tag";
-          tag.textContent = "CUSTOM";
-          name.appendChild(tag);
-        }
-        const state = document.createElement("span");
-        state.className = "item-state";
-        state.textContent = item.checked ? "[READY]" : "[PENDING]";
-        label.append(input, mark, name, state);
-        return label;
-      }
-
-      function restore() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (!Array.isArray(saved)) return;
-          const standard = new Map(saved.filter(x => !x.custom).map(x => [x.id, x]));
-          allRows().forEach(row => {
-            const input = row.querySelector("input");
-            if (standard.has(input.dataset.id)) input.checked = Boolean(standard.get(input.dataset.id).checked);
-          });
-          saved.filter(x => x.custom).forEach(item => {
-            const customRows = [...checklist.querySelectorAll('[data-category="personal"] .items')];
-            customRows[0].appendChild(createRow(item));
-          });
-        } catch (err) {
-          localStorage.removeItem(STORAGE_KEY);
-        }
-      }
-
-      checklist.addEventListener("change", event => {
-        if (event.target.matches('input[type="checkbox"]')) update();
-      });
-
-      document.getElementById("addForm").addEventListener("submit", event => {
-        event.preventDefault();
-        const input = document.getElementById("newItem");
-        const name = input.value.trim();
-        if (!name) return;
-        const exists = allRows().some(row => row.querySelector(".item-name").textContent.trim().toLowerCase() === name.toLowerCase());
-        if (exists) { showToast("Barang tersebut sudah ada di daftar."); return; }
-        const id = "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
-        const target = checklist.querySelector('[data-category="personal"] .items');
-        target.appendChild(createRow({ id, name, checked: false, custom: true }));
-        input.value = "";
-        update();
-        showToast("Barang berhasil ditambahkan.");
-      });
-
-      document.getElementById("resetBtn").addEventListener("click", () => {
-        if (!window.confirm("Reset semua centang dan hapus barang tambahan?")) return;
-        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-        allRows().forEach(row => {
-          if (row.dataset.custom === "true") row.remove();
-          else row.querySelector("input").checked = false;
-        });
-        update();
-        showToast("Checklist kembali ke kondisi awal.");
-      });
-
-      document.getElementById("copyBtn").addEventListener("click", async () => {
-        const groups = [...checklist.querySelectorAll(".category")];
-        let output = "SUNDAY GATHERING (December Edition)\nDAFTAR BARANG BAWAAN PESERTA\nMinggu, 13 Desember 2026 • 08.00 WIB\nAuditorium SMKN 1 Rota Bayat\n\n";
-        groups.forEach(group => {
-          output += group.querySelector(".category-title").textContent.toUpperCase() + "\n";
-          group.querySelectorAll(".check-item").forEach(row => {
-            const checked = row.querySelector("input").checked;
-            output += `${checked ? "[x]" : "[ ]"} ${row.querySelector(".item-name").textContent.trim()}\n`;
-          });
-          output += "\n";
-        });
-        output += "ORGANIZED BY DECEMBER SG COMMITTEE\nSOLVE THE MYSTERY, UNLOCK YOUR CREATIVITY";
-        try {
-          await navigator.clipboard.writeText(output);
-          showToast("Daftar berhasil disalin. Siap dikirim ke WhatsApp!");
-        } catch (err) {
-          const area = document.createElement("textarea");
-          area.value = output;
-          area.style.position = "fixed";
-          area.style.opacity = "0";
-          document.body.appendChild(area);
-          area.select();
-          const ok = document.execCommand("copy");
-          area.remove();
-          showToast(ok ? "Daftar berhasil disalin." : "Clipboard tidak tersedia di browser ini.");
-        }
-      });
-
-      restore();
-      update();
+      function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);}
+      function update(){const list=rows(),total=list.length,ready=list.filter(r=>r.querySelector("input").checked).length,pct=total?Math.round(ready/total*100):0;progressNumber.textContent=pct+"%";progressFill.style.width=pct+"%";progressTrack.setAttribute("aria-valuenow",String(pct));readyCount.textContent=`${ready} / ${total} ITEMS READY`;progressLabel.textContent=pct===100?"ALL CLEAR":ready?"IN PROGRESS":"PENDING";list.forEach(r=>{let yes=r.querySelector("input").checked;r.classList.toggle("done",yes);r.querySelector(".item-state").textContent=yes?"[READY]":"[PENDING]";});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(list.map(r=>({id:r.querySelector("input").dataset.id,checked:r.querySelector("input").checked}))));}catch(e){}}
+      try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"),map=new Map(saved.map(x=>[x.id,x.checked]));rows().forEach(r=>r.querySelector("input").checked=Boolean(map.get(r.querySelector("input").dataset.id)));}catch(e){}
+      checklist.addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"]'))update();});
+      document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("Reset semua centang checklist?"))return;rows().forEach(r=>r.querySelector("input").checked=false);update();showToast("Checklist berhasil direset.");});
+      document.getElementById("copyBtn").addEventListener("click",async()=>{const out="SUNDAY GATHERING — DECEMBER EDITION\nMinggu, 13 Desember 2026 | 08.00 WIB\nAuditorium SMKN 1 ROTA Bayat\n\nDAFTAR BARANG WAJIB\n"+rows().map(r=>`${r.querySelector("input").checked?"[x]":"[ ]"} ${r.querySelector(".item-name").textContent.trim()}`).join("\n")+"\n\nORGANIZED BY DECEMBER SG COMMITTEE";try{await navigator.clipboard.writeText(out);showToast("Daftar berhasil disalin.");}catch(e){const a=document.createElement("textarea");a.value=out;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();showToast(ok?"Daftar berhasil disalin.":"Clipboard tidak tersedia.");}});
+      const groups=[
+{n:1,m:3,f:7,people:[{name:"Afdhal Dhawi Firjatullah",school:"SMA N 2 Klaten",gender:"L"},{name:"Aidan Filbert Melvin Quentin",school:"SMK N 1 Ngawen",gender:"L"},{name:"Nazril Maulana Firdaus",school:"SMK N 1 Trucuk",gender:"L"},{name:"Ahya Dwi Saputri",school:"SMA N 1 Cawas",gender:"P"},{name:"Aura Reyza Nakeswari",school:"SMK N 1 Klaten",gender:"P"},{name:"Ericka Helena Putri",school:"SMK N 1 Klaten",gender:"P"},{name:"Dita Indah Larasati",school:"SMK Rahani Husada",gender:"P"},{name:"Irma Abellia",school:"SMK Rahani Husada",gender:"P"},{name:"Dian Widiyawati",school:"SMK N 1 Jogonalan",gender:"P"},{name:"Kesia Rahmadani",school:"SMK N 2 Gedangsari",gender:"P"}]},
+{n:2,m:3,f:6,people:[{name:"Febian Bilgis Ramadhan",school:"SMA N 2 Klaten",gender:"L"},{name:"Fathu Rozik Noval Pratama",school:"SMK N 1 Ngawen",gender:"L"},{name:"Rahmat Dani",school:"SMK N 1 Trucuk",gender:"L"},{name:"Aira Pramita Alfadira",school:"SMA N 1 Cawas",gender:"P"},{name:"Anisa Ramadhani",school:"SMK N 1 Klaten",gender:"P"},{name:"Indah Khesia Sari",school:"SMK N 1 Klaten",gender:"P"},{name:"Diajeng Galuh Prastiwi",school:"SMK Rahani Husada",gender:"P"},{name:"Vanessa Adinda Putri",school:"SMK Rahani Husada",gender:"P"},{name:"Allin Fatmahatsari",school:"SMK N 1 Jogonalan",gender:"P"}]},
+{n:3,m:3,f:6,people:[{name:"Danang Wahyu Nugroho",school:"SMK N 2 Klaten",gender:"L"},{name:"El Roi Glenn Eben Haezer",school:"SMK Leonardo Klaten",gender:"L"},{name:"Rifat Al Fatah",school:"SMK N 1 Trucuk",gender:"L"},{name:"Anisa Nurul Janah",school:"SMA N 1 Cawas",gender:"P"},{name:"Aninda Winando",school:"SMK N 1 Klaten",gender:"P"},{name:"Yesika Anitasari",school:"SMK N 1 Klaten",gender:"P"},{name:"Tyas Prasetyaningrum",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Aulia Febriana Putri",school:"SMA N 1 Klaten",gender:"P"},{name:"Yohana Regita Sitoresmi",school:"SMK Leonardo Klaten",gender:"P"}]},
+{n:4,m:2,f:7,people:[{name:"Rekan Ramanathan E",school:"SMK N 2 Klaten",gender:"L"},{name:"Sulaiman Putra Nugraha",school:"SMK N 1 Trucuk",gender:"L"},{name:"Cinta Meica Cantika",school:"SMA N 1 Cawas",gender:"P"},{name:"Sheiza Nur Fadhila",school:"SMA N 1 Cawas",gender:"P"},{name:"Anissa Permata Timur",school:"SMK N 1 Ngawen",gender:"P"},{name:"Salsabila Khairunnisa",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rosiana Dewi Sapitri",school:"SMA N 1 Klaten",gender:"P"},{name:"Maria Virginia Mechiora Asmara",school:"SMK Leonardo Klaten",gender:"P"},{name:"Pipit Kurniasari",school:"SMK N 2 Gedangsari",gender:"P"}]},
+{n:5,m:2,f:7,people:[{name:"Galih Rama Rauf A.",school:"SMK Leonardo Klaten",gender:"L"},{name:"Yusron Aditya Fadilah",school:"SMK N 1 Trucuk",gender:"L"},{name:"Gadisa Puspaningtyas",school:"SMA N 1 Cawas",gender:"P"},{name:"Sekar Mey Arista",school:"SMA N 1 Cawas",gender:"P"},{name:"Della Puspita Dewi",school:"SMK N 1 Ngawen",gender:"P"},{name:"Safira Ainun Prihandini",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Violiang Nur Ramadhani",school:"SMA N 1 Klaten",gender:"P"},{name:"Dilanty Chifori Marta",school:"SMK Leonardo Klaten",gender:"P"},{name:"Dewinta Sandy Kartika Sari",school:"SMA N 2 Klaten",gender:"P"}]},
+{n:6,m:2,f:7,people:[{name:"Muhammad Dimas R. F.",school:"SMA N 1 Klaten",gender:"L"},{name:"Awwah Ridlo A. Y. B.",school:"SMA N 1 Cawas",gender:"L"},{name:"Gisela Virlyn F. R.",school:"SMA N 1 Cawas",gender:"P"},{name:"Rosyida Ramadhani Walidaina",school:"SMA N 1 Cawas",gender:"P"},{name:"Devina Aulia Putri",school:"SMK N 1 Ngawen",gender:"P"},{name:"Meilani Dwi Lestari",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Chalista Meyhindita Ardzeti Putri",school:"SMA N 1 Wedi",gender:"P"},{name:"Tania Dewi Mutiara",school:"SMA N 1 Bayat",gender:"P"},{name:"Diva Zanuba Adjie",school:"SMA N 1 Jogonalan",gender:"P"}]},
+{n:7,m:2,f:7,people:[{name:"Muhammad Umar",school:"SMA N 1 Klaten",gender:"L"},{name:"Fahrezhi Joko Maulana",school:"SMK N 1 Klaten",gender:"L"},{name:"Karissa Amira Putri B",school:"SMA N 1 Cawas",gender:"P"},{name:"Naya Seva Maharani",school:"SMA N 1 Cawas",gender:"P"},{name:"Karunia Meylawati",school:"SMK N 1 Ngawen",gender:"P"},{name:"Indah Nur Muazalah",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rismawati Alisa S. C.",school:"SMA N 1 Wedi",gender:"P"},{name:"Putri Wulandari Subagyo",school:"SMA N 1 Bayat",gender:"P"},{name:"Shavira Novita Sari",school:"SMK N 3 Klaten",gender:"P"}]},
+{n:8,m:2,f:7,people:[{name:"Mario Octaviano",school:"SMA N 1 Jogonalan",gender:"L"},{name:"Okto Yudha Pujiono",school:"SMA N 1 Wedi",gender:"L"},{name:"Latifah Nur Melinda",school:"SMA N 1 Cawas",gender:"P"},{name:"Luthfia Anindya A",school:"SMA N 1 Cawas",gender:"P"},{name:"Tamara Nofelita",school:"SMK N 1 Ngawen",gender:"P"},{name:"Diza Nawavilla Rizky",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Syifa Nur Azizah",school:"SMA N 1 Wedi",gender:"P"},{name:"Naila Alfita Amadea",school:"SMA N 1 Bayat",gender:"P"},{name:"Syifa Afifah Saputri",school:"SMK N 1 Trucuk",gender:"P"}]}
+],grid=document.getElementById("groupGrid"),search=document.getElementById("groupSearch"),empty=document.getElementById("groupEmpty");
+      function renderGroups(query=""){const q=query.trim().toLocaleLowerCase("id"),found=groups.map(g=>({...g,shown:g.people.map((p,i)=>({...p,index:i+1})).filter(p=>!q||`${p.name} ${p.school} ${p.gender}`.toLocaleLowerCase("id").includes(q))})).filter(g=>!q||g.shown.length);grid.innerHTML=found.map(g=>`<details class="group-card" ${q?"open":""}><summary><span class="group-no">0${g.n}</span><span><span class="group-name">KELOMPOK ${g.n}</span><span class="group-sub">${g.people.length} ANGGOTA / ${g.m} L — ${g.f} P</span></span><span class="group-toggle">${g.shown.length} ORANG &nbsp;⌄</span></summary><div class="group-members">${g.shown.map(p=>`<div class="member-row"><span class="member-index">${String(p.index).padStart(2,"0")}</span><span class="member-name">${p.name}<span class="member-school">${p.school}</span></span><span class="member-gender">${p.gender}</span></div>`).join("")}</div></details>`).join("");empty.style.display=found.length?"none":"block";}
+      search.addEventListener("input",e=>renderGroups(e.target.value));renderGroups();update();
     })();
   </script>
 </body>
