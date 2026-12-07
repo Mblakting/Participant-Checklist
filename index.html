@@ -196,7 +196,76 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
-  </style>
+  
+    /* Mobile refinement — preserve the original dossier visual identity. */
+    @media (max-width: 900px) {
+      .brief-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; }
+      .category { grid-template-columns: 155px minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .page { width: calc(100% - 32px); }
+      .topline { flex-wrap: wrap; align-items: flex-start; row-gap: 5px; font-size: 8px; line-height: 1.5; }
+      .masthead { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 25px 0 20px; }
+      h1 { font-size: clamp(40px, 12vw, 66px); line-height: .9; overflow-wrap: anywhere; }
+      .event-subtitle { font-size: 10px; line-height: 1.6; max-width: 100%; }
+      .stamp-wrap { justify-content: flex-start; height: auto; }
+      .stamp { transform: rotate(-2deg); max-width: 150px; font-size: 10px; padding: 9px 11px; }
+      .metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-cell { min-width: 0; padding: 11px 9px 12px 0; }
+      .meta-cell:nth-child(2) { border-right: 0; padding-left: 11px; }
+      .meta-cell:nth-child(3) { border-bottom: 0; }
+      .meta-cell:nth-child(4) { border-right: 0; border-bottom: 0; padding-left: 11px; }
+      .meta-value { font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+      main { padding: 22px 0 38px; }
+      .brief-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .section-heading { font-size: clamp(25px, 7vw, 34px); line-height: 1.05; }
+      .intro { font-size: 12px; line-height: 1.65; }
+      .progress-panel { padding: 13px; }
+      .progress-number { font-size: 30px; }
+      .checklist { margin-top: 23px; }
+      .category { grid-template-columns: minmax(0, 1fr); }
+      .category-head { border-right: 0; padding: 14px 0 7px; }
+      .category-title { font-size: 15px; }
+      .category-note { margin-top: 4px; }
+      .items { padding: 0 0 7px; }
+      .check-item { min-height: 50px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 9px; }
+      .item-name { font-size: 13px; }
+      .item-state { font-size: 8px; }
+      .group-section { margin-top: 32px; }
+      .group-intro { align-items: stretch; flex-direction: column; gap: 13px; padding: 17px 0 14px; }
+      .group-search { width: 100%; min-height: 44px; font-size: 12px; }
+      .group-grid { grid-template-columns: minmax(0, 1fr); }
+      .group-card summary { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; padding: 13px 11px; min-height: 66px; }
+      .group-no { font-size: 18px; }
+      .group-name { font-size: 13px; }
+      .group-sub { font-size: 8px; }
+      .group-toggle { font-size: 9px; white-space: nowrap; }
+      .group-members { padding: 5px 11px 9px; }
+      .member-row { grid-template-columns: 21px minmax(0, 1fr) auto; gap: 7px; padding: 10px 0; }
+      .member-name { font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+      .member-school { font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+      .member-gender { font-size: 8px; padding: 3px 5px; }
+      .tools, .tools.simple-tools { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: 14px; margin-top: 22px; }
+      .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .action-btn { width: 100%; min-height: 44px; padding: 12px 10px; font-size: 10px; }
+      .add-form { width: 100%; }
+      .add-form input { font-size: 11px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .footer-meta { text-align: left; line-height: 1.7; }
+      .toast { width: calc(100% - 32px); bottom: 14px; }
+    }
+    @media (max-width: 380px) {
+      .page { width: calc(100% - 24px); }
+      .topline { font-size: 7px; letter-spacing: .06em; }
+      h1 { font-size: clamp(36px, 11.5vw, 44px); }
+      .meta-label { font-size: 8px; }
+      .meta-value { font-size: 8px; }
+      .group-card summary { grid-template-columns: 29px minmax(0, 1fr) auto; gap: 7px; }
+      .group-toggle { font-size: 8px; }
+      .member-row { grid-template-columns: 18px minmax(0, 1fr) auto; }
+    }
+
+</style>
 </head>
 <body>
   <div class="page">
@@ -310,14 +379,14 @@
       document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("Reset semua centang checklist?"))return;rows().forEach(r=>r.querySelector("input").checked=false);update();showToast("Checklist berhasil direset.");});
       document.getElementById("copyBtn").addEventListener("click",async()=>{const out="SUNDAY GATHERING — DECEMBER EDITION\nMinggu, 13 Desember 2026 | 08.00 WIB\nAuditorium SMKN 1 ROTA Bayat\n\nDAFTAR BARANG WAJIB\n"+rows().map(r=>`${r.querySelector("input").checked?"[x]":"[ ]"} ${r.querySelector(".item-name").textContent.trim()}`).join("\n")+"\n\nORGANIZED BY DECEMBER SG COMMITTEE";try{await navigator.clipboard.writeText(out);showToast("Daftar berhasil disalin.");}catch(e){const a=document.createElement("textarea");a.value=out;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();showToast(ok?"Daftar berhasil disalin.":"Clipboard tidak tersedia.");}});
       const groups=[
-{n:1,m:3,f:7,people:[{name:"Afdhal Dhawi Firjatullah",school:"SMA N 2 Klaten",gender:"L"},{name:"Aidan Filbert Melvin Quentin",school:"SMK N 1 Ngawen",gender:"L"},{name:"Nazril Maulana Firdaus",school:"SMK N 1 Trucuk",gender:"L"},{name:"Ahya Dwi Saputri",school:"SMA N 1 Cawas",gender:"P"},{name:"Aura Reyza Nakeswari",school:"SMK N 1 Klaten",gender:"P"},{name:"Ericka Helena Putri",school:"SMK N 1 Klaten",gender:"P"},{name:"Dita Indah Larasati",school:"SMK Rahani Husada",gender:"P"},{name:"Irma Abellia",school:"SMK Rahani Husada",gender:"P"},{name:"Dian Widiyawati",school:"SMK N 1 Jogonalan",gender:"P"},{name:"Kesia Rahmadani",school:"SMK N 2 Gedangsari",gender:"P"}]},
+{n:1,m:3,f:7,people:[{name:"Afdhal Dhawi Firjatullah",school:"SMA N 2 Klaten",gender:"L"},{name:"Aidan Filbert Melvin Quentin",school:"SMK N 1 Ngawen",gender:"L"},{name:"Nazril Maulana Firdaus",school:"SMK N 1 Trucuk",gender:"L"},{name:"Ahya Dwi Saputri",school:"SMA N 1 Cawas",gender:"P"},{name:"Aura Reyza Nakeswari",school:"SMK N 1 Klaten",gender:"P"},{name:"Ericka Helena Putri",school:"SMK N 1 Klaten",gender:"P"},{name:"Dita Indah Larasati",school:"SMK Rahani Husada",gender:"P"},{name:"Devina Aulia Putri",school:"SMK N 1 Ngawen",gender:"P"},{name:"Dian Widiyawati",school:"SMK N 1 Jogonalan",gender:"P"},{name:"Kesia Rahmadani",school:"SMK N 2 Gedangsari",gender:"P"}]},
 {n:2,m:3,f:6,people:[{name:"Febian Bilgis Ramadhan",school:"SMA N 2 Klaten",gender:"L"},{name:"Fathu Rozik Noval Pratama",school:"SMK N 1 Ngawen",gender:"L"},{name:"Rahmat Dani",school:"SMK N 1 Trucuk",gender:"L"},{name:"Aira Pramita Alfadira",school:"SMA N 1 Cawas",gender:"P"},{name:"Anisa Ramadhani",school:"SMK N 1 Klaten",gender:"P"},{name:"Indah Khesia Sari",school:"SMK N 1 Klaten",gender:"P"},{name:"Diajeng Galuh Prastiwi",school:"SMK Rahani Husada",gender:"P"},{name:"Vanessa Adinda Putri",school:"SMK Rahani Husada",gender:"P"},{name:"Allin Fatmahatsari",school:"SMK N 1 Jogonalan",gender:"P"}]},
 {n:3,m:3,f:6,people:[{name:"Danang Wahyu Nugroho",school:"SMK N 2 Klaten",gender:"L"},{name:"El Roi Glenn Eben Haezer",school:"SMK Leonardo Klaten",gender:"L"},{name:"Rifat Al Fatah",school:"SMK N 1 Trucuk",gender:"L"},{name:"Anisa Nurul Janah",school:"SMA N 1 Cawas",gender:"P"},{name:"Aninda Winando",school:"SMK N 1 Klaten",gender:"P"},{name:"Yesika Anitasari",school:"SMK N 1 Klaten",gender:"P"},{name:"Tyas Prasetyaningrum",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Aulia Febriana Putri",school:"SMA N 1 Klaten",gender:"P"},{name:"Yohana Regita Sitoresmi",school:"SMK Leonardo Klaten",gender:"P"}]},
-{n:4,m:2,f:7,people:[{name:"Rekan Ramanathan E",school:"SMK N 2 Klaten",gender:"L"},{name:"Sulaiman Putra Nugraha",school:"SMK N 1 Trucuk",gender:"L"},{name:"Cinta Meica Cantika",school:"SMA N 1 Cawas",gender:"P"},{name:"Sheiza Nur Fadhila",school:"SMA N 1 Cawas",gender:"P"},{name:"Anissa Permata Timur",school:"SMK N 1 Ngawen",gender:"P"},{name:"Salsabila Khairunnisa",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rosiana Dewi Sapitri",school:"SMA N 1 Klaten",gender:"P"},{name:"Maria Virginia Mechiora Asmara",school:"SMK Leonardo Klaten",gender:"P"},{name:"Pipit Kurniasari",school:"SMK N 2 Gedangsari",gender:"P"}]},
+{n:4,m:2,f:7,people:[{name:"Rekan Ramanathan E",school:"SMK N 2 Klaten",gender:"L"},{name:"Mario Octaviano",school:"SMA N 1 Jogonalan",gender:"L"},{name:"Shavira Novita Sari",school:"SMK N 3 Klaten",gender:"P"},{name:"Sheiza Nur Fadhila",school:"SMA N 1 Cawas",gender:"P"},{name:"Anissa Permata Timur",school:"SMK N 1 Ngawen",gender:"P"},{name:"Salsabila Khairunnisa",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rosiana Dewi Sapitri",school:"SMA N 1 Klaten",gender:"P"},{name:"Maria Virginia Mechiora Asmara",school:"SMK Leonardo Klaten",gender:"P"},{name:"Pipit Kurniasari",school:"SMK N 2 Gedangsari",gender:"P"}]},
 {n:5,m:2,f:7,people:[{name:"Galih Rama Rauf A.",school:"SMK Leonardo Klaten",gender:"L"},{name:"Yusron Aditya Fadilah",school:"SMK N 1 Trucuk",gender:"L"},{name:"Gadisa Puspaningtyas",school:"SMA N 1 Cawas",gender:"P"},{name:"Sekar Mey Arista",school:"SMA N 1 Cawas",gender:"P"},{name:"Della Puspita Dewi",school:"SMK N 1 Ngawen",gender:"P"},{name:"Safira Ainun Prihandini",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Violiang Nur Ramadhani",school:"SMA N 1 Klaten",gender:"P"},{name:"Dilanty Chifori Marta",school:"SMK Leonardo Klaten",gender:"P"},{name:"Dewinta Sandy Kartika Sari",school:"SMA N 2 Klaten",gender:"P"}]},
-{n:6,m:2,f:7,people:[{name:"Muhammad Dimas R. F.",school:"SMA N 1 Klaten",gender:"L"},{name:"Awwah Ridlo A. Y. B.",school:"SMA N 1 Cawas",gender:"L"},{name:"Gisela Virlyn F. R.",school:"SMA N 1 Cawas",gender:"P"},{name:"Rosyida Ramadhani Walidaina",school:"SMA N 1 Cawas",gender:"P"},{name:"Devina Aulia Putri",school:"SMK N 1 Ngawen",gender:"P"},{name:"Meilani Dwi Lestari",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Chalista Meyhindita Ardzeti Putri",school:"SMA N 1 Wedi",gender:"P"},{name:"Tania Dewi Mutiara",school:"SMA N 1 Bayat",gender:"P"},{name:"Diva Zanuba Adjie",school:"SMA N 1 Jogonalan",gender:"P"}]},
-{n:7,m:2,f:7,people:[{name:"Muhammad Umar",school:"SMA N 1 Klaten",gender:"L"},{name:"Fahrezhi Joko Maulana",school:"SMK N 1 Klaten",gender:"L"},{name:"Karissa Amira Putri B",school:"SMA N 1 Cawas",gender:"P"},{name:"Naya Seva Maharani",school:"SMA N 1 Cawas",gender:"P"},{name:"Karunia Meylawati",school:"SMK N 1 Ngawen",gender:"P"},{name:"Indah Nur Muazalah",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rismawati Alisa S. C.",school:"SMA N 1 Wedi",gender:"P"},{name:"Putri Wulandari Subagyo",school:"SMA N 1 Bayat",gender:"P"},{name:"Shavira Novita Sari",school:"SMK N 3 Klaten",gender:"P"}]},
-{n:8,m:2,f:7,people:[{name:"Mario Octaviano",school:"SMA N 1 Jogonalan",gender:"L"},{name:"Okto Yudha Pujiono",school:"SMA N 1 Wedi",gender:"L"},{name:"Latifah Nur Melinda",school:"SMA N 1 Cawas",gender:"P"},{name:"Luthfia Anindya A",school:"SMA N 1 Cawas",gender:"P"},{name:"Tamara Nofelita",school:"SMK N 1 Ngawen",gender:"P"},{name:"Diza Nawavilla Rizky",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Syifa Nur Azizah",school:"SMA N 1 Wedi",gender:"P"},{name:"Naila Alfita Amadea",school:"SMA N 1 Bayat",gender:"P"},{name:"Syifa Afifah Saputri",school:"SMK N 1 Trucuk",gender:"P"}]}
+{n:6,m:2,f:7,people:[{name:"Muhammad Dimas R. F.",school:"SMA N 1 Klaten",gender:"L"},{name:"Awwah Ridlo A. Y. B.",school:"SMA N 1 Cawas",gender:"L"},{name:"Gisela Virlyn F. R.",school:"SMA N 1 Cawas",gender:"P"},{name:"Rosyida Ramadhani Walidaina",school:"SMA N 1 Cawas",gender:"P"},{name:"Irma Abellia",school:"SMK Rahani Husada",gender:"P"},{name:"Meilani Dwi Lestari",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Chalista Meyhindita Ardzeti Putri",school:"SMA N 1 Wedi",gender:"P"},{name:"Tania Dewi Mutiara",school:"SMA N 1 Bayat",gender:"P"},{name:"Diva Zanuba Adjie",school:"SMA N 1 Jogonalan",gender:"P"}]},
+{n:7,m:2,f:7,people:[{name:"Muhammad Umar",school:"SMA N 1 Klaten",gender:"L"},{name:"Fahrezhi Joko Maulana",school:"SMK N 1 Klaten",gender:"L"},{name:"Karissa Amira Putri B",school:"SMA N 1 Cawas",gender:"P"},{name:"Naya Seva Maharani",school:"SMA N 1 Cawas",gender:"P"},{name:"Karunia Meylawati",school:"SMK N 1 Ngawen",gender:"P"},{name:"Indah Nur Muazalah",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Rismawati Alisa S. C.",school:"SMA N 1 Wedi",gender:"P"},{name:"Putri Wulandari Subagyo",school:"SMA N 1 Bayat",gender:"P"},{name:"Cinta Meica Cantika",school:"SMA N 1 Cawas",gender:"P"}]},
+{n:8,m:2,f:7,people:[{name:"Sulaiman Putra Nugraha",school:"SMK N 1 Trucuk",gender:"L"},{name:"Okto Yudha Pujiono",school:"SMA N 1 Wedi",gender:"L"},{name:"Latifah Nur Melinda",school:"SMA N 1 Cawas",gender:"P"},{name:"Luthfia Anindya A",school:"SMA N 1 Cawas",gender:"P"},{name:"Tamara Nofelita",school:"SMK N 1 Ngawen",gender:"P"},{name:"Diza Nawavilla Rizky",school:"SMK N 1 ROTA Bayat",gender:"P"},{name:"Syifa Nur Azizah",school:"SMA N 1 Wedi",gender:"P"},{name:"Naila Alfita Amadea",school:"SMA N 1 Bayat",gender:"P"},{name:"Syifa Afifah Saputri",school:"SMK N 1 Trucuk",gender:"P"}]}
 ],grid=document.getElementById("groupGrid"),search=document.getElementById("groupSearch"),empty=document.getElementById("groupEmpty");
       function renderGroups(query=""){const q=query.trim().toLocaleLowerCase("id"),found=groups.map(g=>({...g,shown:g.people.map((p,i)=>({...p,index:i+1})).filter(p=>!q||`${p.name} ${p.school} ${p.gender}`.toLocaleLowerCase("id").includes(q))})).filter(g=>!q||g.shown.length);grid.innerHTML=found.map(g=>`<details class="group-card" ${q?"open":""}><summary><span class="group-no">0${g.n}</span><span><span class="group-name">KELOMPOK ${g.n}</span><span class="group-sub">${g.people.length} ANGGOTA / ${g.m} L — ${g.f} P</span></span><span class="group-toggle">${g.shown.length} ORANG &nbsp;⌄</span></summary><div class="group-members">${g.shown.map(p=>`<div class="member-row"><span class="member-index">${String(p.index).padStart(2,"0")}</span><span class="member-name">${p.name}<span class="member-school">${p.school}</span></span><span class="member-gender">${p.gender}</span></div>`).join("")}</div></details>`).join("");empty.style.display=found.length?"none":"block";}
       search.addEventListener("input",e=>renderGroups(e.target.value));renderGroups();update();
